@@ -22,6 +22,20 @@
         select,input[type="reset"]{
             margin-bottom: 20px;
         }
+        .d{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 15px;
+        }
+        .d label{
+            margin-bottom: 0;
+        }
+        label,input,select,option{
+            color: antiquewhite;
+        }
+        input,select,option{
+            background-color: black;
+        }
     </style>
     <script>
         function active(){
@@ -35,18 +49,25 @@
             }
         }
         function tout(){
-            etat=document.getElementById("ch3").checked
-            document.getElementById("ch1").checked=etat
-            document.getElementById("ch2").checked=etat
+            if(document.getElementById("ch3").checked==true){
+                document.getElementById("ch1").checked=true
+                document.getElementById("ch2").checked=true
+            }
+            else{
+                document.getElementById("ch1").checked=false
+                document.getElementById("ch2").checked=false
+            }
             active()
         }
-        function enregistrer(){
+        function payer(){
             np=document.getElementById("np").value
             tel=document.getElementById("tel").value
             cin=document.getElementById("cin").value
             mail=document.getElementById("mail").value
             dt=document.getElementById("dt").value
             ty=document.getElementById("ty").value
+            py=document.getElementById("py").value
+            mp=document.getElementById("mp").value
             tb=document.querySelector("tbody")
             l=tb.insertRow()
             td=l.insertCell()
@@ -59,36 +80,66 @@
             td.innerHTML=ty
             td=l.insertCell()
             td.innerHTML=mail
+            td=l.insertCell()
+            td.innerHTML=py
+            td=l.insertCell()
+            td.innerHTML=mp
             d=new Date(dt)
             dy=d.getFullYear()+1
             dm=d.getMonth()+1
             dd=d.getDate()
             td=l.insertCell()
             td.innerHTML=dy+"/"+dm+"/"+dd
-
-
+        }
+        function pays(){
+            document.getElementById("divpy").hidden=false
+        }
+        function mont(){
+            ty=document.getElementById("ty").value
+            if(ty=="Virage"){
+                document.getElementById("mp").value="200DT"
+            }
+            else{
+                if(ty=="Pelouse"){
+                    document.getElementById("mp").value="220DT"
+                }
+                else{
+                    if(ty=="Enceinte Supérieur"){
+                        document.getElementById("mp").value="450DT"
+                    }
+                    else{
+                        if(ty=="Enceinte Inférieur"){
+                            document.getElementById("mp").value="650DT"
+                        }
+                        else{
+                            document.getElementById("mp").value="900DT"
+                        }
+                    }
+                }
+                
+            }
         }
     </script>
 </head>
 <body>
     <form action="">
         <fieldset>
-            <legend><h3>Insérer votre informations</h3></legend>
+            <legend><h3>insérer votre informations personnelles</h3></legend>
             <div>
                 <label for="" class="form-label">Nom & Prénom: </label>
-                <input type="text" name="" id="np" required>
+                <input type="text" name="" id="np" placeholder="ex: Youcef Belaïli" required>
             </div>
             <div>
                 <label for="" class="form-label">N° Téléphone: </label>
-                <input type="text" name="" id="tel" required>
+                <input type="text" name="" id="tel" placeholder="ex: 88888888" required>
             </div>
             <div>
                 <label for="" class="form-label">N° CIN: </label>
-                <input type="text" name="" id="cin" required>
+                <input type="text" name="" id="cin" placeholder="ex: 19191919" required>
             </div>
             <div>
                 <label for="" class="form-label">E-mail: </label>
-                <input type="text" name="" id="mail" required>
+                <input type="text" name="" id="mail" placeholder="ex: wlidha@gmail.com" required>
             </div>
             <div>
                 <label for="" class="form-label">Date ins: </label>
@@ -96,7 +147,7 @@
             </div>
             <div>
                 <label for="" class="form-label">Type d'abonnement: </label>
-                <select name="" id="ty">
+                <select name="" id="ty" oninput="mont()">
                     <option value="Virage">Virage (200DT)</option>
                     <option value="Pelouse">Pelouse (220DT)</option>
                     <option value="Enceinte Supérieur">Enceinte Supérieur (450DT)</option>
@@ -104,12 +155,38 @@
                     <option value="Tribune Centrale">Tribune Centrale (950DT)</option>
                 </select>
             </div>
-            <input type="checkbox" name="" id="ch1" onclick="active()" onclick="tout2()"><label for="" class="form-label">Accepter les conditions </label><br>
-            <input type="checkbox" name="" id="ch2" onclick="tout2()"><label for="" class="form-label">Recevoir des emails</label> 
+            
+        </fieldset>
+        <fieldset>
+            <legend>Insérer votre informations de payement</legend>
+            <div>
+                <label for="" class="form-label">RIB: </label>
+                <input type="text" name="" id="rib" placeholder="1919 1919 1919 1919" required >
+            </div>
+            <div class="d">
+                <label for="" class="form-label">Expiration: </label>
+                <label for="" class="form-label">CVC: </label>
+                <input type="month" name="" id="exp"required>
+                <input type="text" name="" id="cvc" placeholder="ex: 888" required>
+            </div>
+            <div>
+                <label for="" class="form-label">Région: </label>
+                <select name="" id="co" oninput="pays()" >
+                    <option value="Afrique">Afrique</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Américas">Américas</option>
+                    <option value="Asia&Oceantique">Asia & Oceantique</option>
+                </select>
+            </div>
+            <div id="divpy" hidden><label for="">Pays: </label><input type="text" id="py" placeholder="ex: Tunisie"></div>
+            <div><label for="">ZIP</label><input type="text" name="" id="zip" placeholder="ex: 1919"></div>
+            <div><label for="">Montant à Payer</label><input type="text" name="" id="mp" readonly></div>
+        </fieldset>
+        <input type="checkbox" name="" id="ch1" onclick="active()"><label for="" class="form-label">Accepter les conditions </label><br>
+            <input type="checkbox" name="" id="ch2"><label for="" class="form-label">Recevoir des emails</label> 
             <hr>
             <input type="checkbox" name="" id="ch3" onclick="tout()"><label for="" class="form-label">Cocher tout</label>
-            <div class="d-flex gap-2"><button type="button" id="bts" class="btn btn-success" onclick="enregistrer()" disabled>Enregistrer</button><input type="reset" value="Annuler" class="btn btn-danger"></div>
-        </fieldset>
+            <div class="d-flex gap-2"><button type="button" id="bts" class="btn btn-success" onclick="payer()" disabled>Payer</button><input type="reset" value="Annuler" class="btn btn-danger"></div>
         <table class="table table-bordered">
             <tr>
                 <th>Nom & Prénom</th>
@@ -117,6 +194,8 @@
                 <th>CIN</th>
                 <th>Type D'abonnement</th>
                 <th>E-mail</th>
+                <th>Pays</th>
+                <th>Montant</th>
                 <th>Date exp</th>
             </tr>
         </table>
