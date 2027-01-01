@@ -58,7 +58,7 @@ a:active {
   color: #ffcc00;
 }
 
-/* Liste à gauche, page du joueur à droite */
+/* Liste à gauche, page du joueur à droite (toujours visible) */
 .liste {
   float: left;
   width: 40%;
