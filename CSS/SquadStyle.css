@@ -7,7 +7,7 @@
 }
 
 body {
-  width: 60%;
+  width: 94%;
   margin: 0 auto;
   padding: 30px 2%;
   background-color: #140406;
@@ -56,6 +56,24 @@ a:hover {
 
 a:active {
   color: #ffcc00;
+}
+
+/* Liste à gauche, page du joueur à droite */
+.liste {
+  float: left;
+  width: 40%;
+}
+
+iframe {
+  float: right;
+  position: sticky;
+  top: 10px;
+  width: 57%;
+  height: 560px;
+  background-color: #ffffff;
+  border: 2px solid #ffcc00;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px #000000;
 }
 
 @keyframes apparition {
