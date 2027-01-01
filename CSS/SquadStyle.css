@@ -70,7 +70,7 @@ iframe {
   top: 10px;
   width: 57%;
   height: 560px;
-  background-color: #ffffff;
+  background-color: transparent;
   border: 2px solid #ffcc00;
   border-radius: 16px;
   box-shadow: 0 10px 25px #000000;
